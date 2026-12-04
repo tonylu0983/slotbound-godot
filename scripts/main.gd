@@ -853,7 +853,7 @@ func _on_set_core_pressed() -> void:
 func _on_feed_all_pressed() -> void:
 	var core := GameData.find_unit_by_id(String(GameData.run["core_unit_id"]))
 	if core.is_empty() or GameData.run["bench"].is_empty(): return
-	var to_feed := GameData.run["bench"].duplicate()
+	var to_feed: Array = GameData.run["bench"].duplicate()
 	var cnt := 0
 	for f in to_feed:
 		if String(f["id"]) == String(core["unit"]["id"]): continue
@@ -871,8 +871,8 @@ func _on_feed_all_pressed() -> void:
 func _open_unit_sheet(u: Dictionary) -> void:
 	var st := GameData.compute_unit_stats(u)
 	var imp := GameData.get_imprint(String(u["imprint"]))
-	var cls: Dictionary = GameData.CLASSES[u["class_id"]]
-	var evo := GameData.get_evo(u["class_id"], String(u.get("evo_id", "")))
+	var cls: Dictionary = GameData.CLASSES[String(u["class_id"])]
+	var evo := GameData.get_evo(String(u["class_id"]), String(u.get("evo_id", "")))
 	_open_modal("%s %s (%s)" % [GameData.unit_display_name(u), "★".repeat(int(u["star"])), u["grade"]], true)
 
 	var top_hb := HBoxContainer.new()
@@ -887,7 +887,7 @@ func _open_unit_sheet(u: Dictionary) -> void:
 	top_hb.add_child(portrait)
 
 	var fx_info := GameData.get_evo_fx(String(u["class_id"]), String(u.get("evo_id", "")))
-	var skill_label := ("%s：%s" % [fx_info["skill_name"], evo["desc"]]) if (not evo.is_empty() and not fx_info.is_empty()) else (evo["desc"] if not evo.is_empty() else cls["skill_desc"])
+	var skill_label: String = ("%s：%s" % [fx_info["skill_name"], evo["desc"]]) if (not evo.is_empty() and not fx_info.is_empty()) else (String(evo["desc"]) if not evo.is_empty() else String(cls["skill_desc"]))
 	var stats_lbl := Label.new()
 	stats_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stats_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD

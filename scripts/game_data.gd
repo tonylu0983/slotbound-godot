@@ -329,14 +329,14 @@ func get_evo(class_id: String, evo_id: String) -> Dictionary:
 	return {}
 
 func unit_display_name(u: Dictionary) -> String:
-	var cls: Dictionary = CLASSES[u["class_id"]]
-	var evo := get_evo(u["class_id"], u.get("evo_id", ""))
+	var cls: Dictionary = CLASSES[String(u["class_id"])]
+	var evo := get_evo(String(u["class_id"]), String(u.get("evo_id", "")))
 	var prefix := "稜鏡 " if bool(u.get("is_prism", false)) else ""
 	return prefix + (String(evo["name"]) if not evo.is_empty() else String(cls["name"]))
 
 func compute_unit_stats(u: Dictionary) -> Dictionary:
-	var cls: Dictionary = CLASSES[u["class_id"]]
-	var evo := get_evo(u["class_id"], u.get("evo_id", ""))
+	var cls: Dictionary = CLASSES[String(u["class_id"])]
+	var evo := get_evo(String(u["class_id"]), String(u.get("evo_id", "")))
 	var star: int = clampi(int(u["star"]), 1, 5)
 	var star_m: float = STAR_MULT[star]
 	var abs_m: float = 1.0 + float(u.get("absorb_bonus", 0.0))
