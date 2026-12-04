@@ -227,7 +227,7 @@ func do_spin() -> void:
 
 	var delays := [0.22, 0.39, 0.56]
 	for col in range(3):
-		get_tree().create_timer(delays[col]).timeout.connect(func(c: int):
+		var on_stop := func(c: int):
 			for row in range(3):
 				var idx := row * 3 + c
 				GameData.run["reels"][idx] = next_reels[idx]
@@ -245,4 +245,4 @@ func do_spin() -> void:
 				render_reels(wins)
 				draw_paylines(wins)
 				spin_resolved.emit(wins, false)
-		.bind(col))
+		get_tree().create_timer(delays[col]).timeout.connect(on_stop.bind(col))

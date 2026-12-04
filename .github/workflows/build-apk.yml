@@ -55,7 +55,16 @@ jobs:
 
       - name: Import Godot project assets & verify scripts
         run: |
-          "$HOME/.local/bin/godot" --headless --import --verbose
+          "$HOME/.local/bin/godot" --headless --import --verbose 2>&1 | tee /tmp/godot_import.log
+          if grep -qE "SCRIPT ERROR:|SHADER ERROR:|Failed to load script" /tmp/godot_import.log; then
+            echo "Detected Godot script/shader errors during import!"
+            exit 1
+          fi
+          "$HOME/.local/bin/godot" --headless --quit --path . 2>&1 | tee /tmp/godot_boot.log
+          if grep -qE "SCRIPT ERROR:|SHADER ERROR:|Failed to load script" /tmp/godot_boot.log; then
+            echo "Detected Godot runtime errors during headless boot!"
+            exit 1
+          fi
 
       - name: Export Android APK
         run: |

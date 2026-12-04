@@ -1037,7 +1037,7 @@ func _show_next_evo_modal() -> void:
 		d_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		rvb.add_child(d_lbl)
 
-		b.pressed.connect(func(eid: String, ename: String, ecol: Color):
+		var on_pick := func(eid: String, ename: String, ecol: Color):
 			u["evo_id"] = eid
 			SFX.play("jackpot")
 			SFX.vibrate(45)
@@ -1048,7 +1048,7 @@ func _show_next_evo_modal() -> void:
 			_battlefield.play_evolution_ceremony(String(u["id"]))
 			if not GameData.run["pending_evos"].is_empty():
 				_show_next_evo_modal()
-		.bind(String(evo["id"]), String(evo["name"]), accent_col))
+		b.pressed.connect(on_pick.bind(String(evo["id"]), String(evo["name"]), accent_col))
 		_modal_content.add_child(b)
 
 func _open_core_draft_modal() -> void:
