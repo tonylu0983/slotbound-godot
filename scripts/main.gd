@@ -620,19 +620,19 @@ func _render_bench() -> void:
 			sl.add_theme_color_override("font_color", UITheme.COL_GOLD_BRIGHT)
 			sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			b.add_child(sl)
-			b.pressed.connect(func():
-				if GameData.run["phase"] != "prep": return
-				GameData.run["selected"] = { "loc": "bench", "idx": i }
+			var on_bench := func(bi: int):
+				if String(GameData.run["phase"]) != "prep": return
+				GameData.run["selected"] = { "loc": "bench", "idx": bi }
 				SFX.play("click")
 				_refresh_all()
-			)
+			b.pressed.connect(on_bench.bind(i))
 		else:
 			UITheme.style_button(b, Color(0.08, 0.06, 0.05, 0.55), UITheme.COL_BRASS_DIM, UITheme.COL_TEXT_MUTED, 12, 1)
 			b.disabled = true
 		_bench_slots_box.add_child(b)
 
 	var core := GameData.find_unit_by_id(String(GameData.run["core_unit_id"]))
-	var can_feed := GameData.run["phase"] == "prep" and not core.is_empty() and bench.size() > 0
+	var can_feed: bool = String(GameData.run["phase"]) == "prep" and not core.is_empty() and bench.size() > 0
 	_btn_feed_all.disabled = not can_feed
 
 func _on_board_cell_tapped(idx: int) -> void:
